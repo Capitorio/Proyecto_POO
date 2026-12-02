@@ -9,6 +9,7 @@ public class Comanda {
     private List<Producto> productos;
     private double totalComanda;
     private boolean comandaActiva;
+    private Mesero mesero;
 
 
     public Comanda(Mesero mesero) {
@@ -16,6 +17,8 @@ public class Comanda {
         this.productos = new ArrayList<>();
         this.totalComanda = 0.0;
         this.comandaActiva = true;
+        this.mesero=mesero;
+        System.out.println("Comanda creada");
     }
 
     public int getIdComanda() {
@@ -25,6 +28,7 @@ public class Comanda {
     public void agregarProducto(Producto producto) {
         productos.add(producto);
         calcularTotal();
+        System.out.println("producto agregado");
     }
 
     public boolean eliminarProducto(Producto producto) {
@@ -57,6 +61,11 @@ public class Comanda {
     public boolean getComandaActiva() {
         return comandaActiva;
     }
+
+    public String getMesero(){
+        return mesero.getNombre();
+    }
+    
 
     @Override 
     public String toString() {

@@ -10,6 +10,7 @@ public abstract class Producto {
         this.idProducto = ++TOTAL_PRODUCTOS;
         this.nombre = nombre;
         this.precio = precio;
+        System.out.println("Producto creado");
     }
 
     public static int getTotalProductos() {

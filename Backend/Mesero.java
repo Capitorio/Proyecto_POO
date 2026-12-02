@@ -10,6 +10,7 @@ public class Mesero {
     public Mesero(String nombre) {
         this.idMesero = ++TOTAL_MESEROS;
         this.nombre = nombre;
+        System.out.println("Mesero creado");
     }
 
     public int getIdMesero() {
