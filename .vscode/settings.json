@@ -1,16 +1,21 @@
 {
-    "java.project.referencedLibraries": [
-        "libraries-javafx/**/*.jar",
-        ".vscode/libraries-javafx/javafx.base.jar",
-        ".vscode/libraries-javafx/javafx.controls.jar",
-        ".vscode/libraries-javafx/javafx.fxml.jar",
-        ".vscode/libraries-javafx/javafx.graphics.jar",
-        ".vscode/libraries-javafx/javafx.media.jar",
-        ".vscode/libraries-javafx/javafx.swing.jar",
-        ".vscode/libraries-javafx/javafx.web.jar",
-        ".vscode/libraries-javafx/javafx-swt.jar",
-        ".vscode/libraries-javafx/jdk.jsobject.jar",
-        ".vscode/libraries-javafx/jfx.incubator.input.jar",
-        ".vscode/libraries-javafx/jfx.incubator.richtext.jar"
-    ]
+    "java.project.referencedLibraries": {
+        "include": [
+            "libraries-javafx/**/*.jar",
+            ".vscode/libraries-javafx/lib/javafx-swt.jar",
+            ".vscode/libraries-javafx/lib/javafx.base.jar",
+            ".vscode/libraries-javafx/lib/javafx.controls.jar",
+            ".vscode/libraries-javafx/lib/javafx.fxml.jar",
+            ".vscode/libraries-javafx/lib/javafx.graphics.jar",
+            ".vscode/libraries-javafx/lib/javafx.media.jar",
+            ".vscode/libraries-javafx//lib/javafx.swing.jar",
+            ".vscode/libraries-javafx/lib/javafx.web.jar",
+            ".vscode/libraries-javafx/lib/jdk.jsobject.jar",
+            ".vscode/libraries-javafx/lib/jfx.incubator.input.jar",
+            ".vscode/libraries-javafx/lib/jfx.incubator.richtext.jar"
+        ],
+        "exclude": [
+
+        ]
+    }
 }

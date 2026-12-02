@@ -1,5 +1,13 @@
 package UI;
 
+import javax.swing.JOptionPane;
+
+import Backend.Caja;
+import Backend.Comanda;
+import Backend.Mesero;
+import Backend.Platillo;
+import Backend.Restaurante;
+
 //Version 1.0 Solo contiene la pantalla principal y los botones
 //Se necesitan trabajar el area de precio, nombre de cliente y orden actual
 //Tambien se deben implementar los otros menus
@@ -8,30 +16,26 @@ package UI;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import javafx.stage.Stage;
 
 public class app extends Application{
+    //El stage es la ventana principal en la que corre el programa
+    private Stage primaryStage;
+    //Botones de las escenas
+    private Comanda comandaActual;
+    private Caja cajaPrincipal;
+    private Mesero meseroCaja;
+    private Restaurante restaurante;
+    
 
-    @Override 
-        public void start(Stage principal){
-            //Botones que se van a utilizar para el menu principal
-            Button Platillos = new Button("Platillos");
-            Platillos.setPrefSize(200, 80);
-            Button Bebidas = new Button("Bebidas");
-            Bebidas.setPrefSize(200, 80);
-            Button Postres = new Button("Postres");
-            Postres.setPrefSize(200, 80);
-            Button Cobrar = new Button("Cobrar");
-            Cobrar.setPrefSize(200, 80);
-            Button ComandasSC = new Button("Comandas sin Cobrar");
-            ComandasSC.setPrefSize(200, 80);
-            //Gridpane es lo optimo para agregar los botones.
-            GridPane pane = new GridPane();
 
-            //Posicion (En pixeles) entre columnas
+    Platillo HamburguesaQueso = new Platillo("Hamburguesa", 200, 10, 250);
+    public void setPane(GridPane pane){
+        //Posicion (En pixeles) entre columnas
             pane.setHgap(10);
             //Posicion entre filas
             pane.setVgap(10);
@@ -50,28 +54,132 @@ public class app extends Application{
             //Se añaden al gridpane, se necesita getColumnConstraints para usar addAll y lo mismo con rows
             //Para formatear se utiliza add del pane, no de constraints
             //El primer numero es columna, el segundo fila, empieza en 0
-            //--Primer columna--
+    }
 
 
-            //--Segunda columna--
-            pane.add(ComandasSC, 1, 0);
-            pane.add(Cobrar, 1, 1);
+    protected Scene setMenuPrincipal(){
+        //Botones que se van a utilizar para el menu principal
+        Button Platillos = new Button("Platillos");
+        Platillos.setPrefSize(200, 80);
+        Platillos.setOnAction(event->cambiarEscena(setPlatillos()));
+        //Se le asigna una accion a el boton, cambiar a el menu de platillos
+        Button Bebidas = new Button("Bebidas");
+        Bebidas.setPrefSize(200, 80);
+        Bebidas.setOnAction(event->cambiarEscena(setBebidas()));
 
-            //--Tercera columna--
-            pane.add(Platillos,2,0);
-            pane.add(Bebidas,2,1);
-            pane.add(Postres,2,2);
-            
-            //La escena donde se muestra el fondo blanco y los botones.
-            //700x700 es el tamaño de la ventana.
-            Scene fondo = new Scene(pane, 700, 700);
+        Button Postres = new Button("Postres");
+        Postres.setPrefSize(200, 80);
+        Postres.setOnAction(event->cambiarEscena(setPostres()));
+
+        Button Cobrar = new Button("Cobrar");
+        Cobrar.setPrefSize(200, 80);
+        Cobrar.setOnAction(event->this.cajaPrincipal.cobrarComanda(comandaActual));
+
+        Button ComandasSC = new Button("Comandas sin cobrar");
+        ComandasSC.setPrefSize(200, 80);
+        ComandasSC.setOnAction(event->System.out.println(this.cajaPrincipal.realizarCorteDeCaja()));
+        Button NuevaComanda = new Button("Nueva Comanda");
+        NuevaComanda.setPrefSize(200, 80); 
+        NuevaComanda.setOnAction(event->{this.comandaActual = new Comanda(this.meseroCaja); cambiarEscena(setMenuPrincipal());});
+        //Refresca el precio
+        //Gridpane es lo optimo para agregar los botones.
+        GridPane pane = new GridPane();
+        setPane(pane);
+
+        Label totalPrecio = new Label("Precio actual: "+String.valueOf(this.comandaActual.calcularTotal()));
+        
+        //--Primer columna--
+        pane.add(totalPrecio, 0, 2);
+
+        //--Segunda columna--
+        pane.add(ComandasSC, 1, 0);
+        pane.add(Cobrar, 1, 1);
+        pane.add(NuevaComanda,1,2);
+
+        //--Tercera columna--
+        pane.add(Platillos,2,0);
+        pane.add(Bebidas,2,1);
+        pane.add(Postres,2,2);
+        //La escena donde se muestra el fondo blanco y los botones.
+        //700x700 es el tamaño de la ventana.
+        Scene fondo = new Scene(pane, 700, 700);
+        return fondo;
+    }
+
+
+    public Scene setPlatillos(){
+        
+        Button changeMenuprincipal = new Button("Regresar al menu principal");
+        changeMenuprincipal.setPrefSize(200, 80);
+        changeMenuprincipal.setOnAction(evento->cambiarEscena(setMenuPrincipal()));
+        //Debe de aceptar un lambda debido a como esta construido el metodo setonaction
+        //Sin lambda se deberia de instanciar eventHandler
+        Button HamburguesCQueso = new Button("Hamburguesa con queso");
+        HamburguesCQueso.setPrefSize(200, 80);
+        HamburguesCQueso.setOnAction(event->this.comandaActual.agregarProducto(HamburguesaQueso));
+        //HamburguesCQueso.setOnAction(event-> System.out.println(this.comandaActual.toString()));
+
+
+
+        GridPane gp =new GridPane();
+        setPane(gp);
+        gp.add(changeMenuprincipal, 0, 0);
+        gp.add(HamburguesCQueso, 1, 0);
+        Scene menuPlatillos = new Scene(gp,700,700);
+        return menuPlatillos;
+    }
+
+    public Scene setBebidas(){
+        Button changeMenuprincipal = new Button("Regresar al menu principal");
+        changeMenuprincipal.setPrefSize(200, 80);
+        changeMenuprincipal.setOnAction(evento->cambiarEscena(setMenuPrincipal()));
+        //Debe de aceptar un lambda debido a como esta construido el metodo setonaction
+        //Sin lambda se deberia de instanciar eventHandler
+        
+        
+
+
+        GridPane gp =new GridPane();
+        setPane(gp);
+        gp.add(changeMenuprincipal, 0, 0);
+
+        Scene menuBebidas = new Scene(gp,700,700);
+        return menuBebidas;
+    }
+
+    public Scene setPostres(){
+        Button changeMenuprincipal = new Button("Regresar al menu principal");
+        changeMenuprincipal.setPrefSize(200, 80);
+        changeMenuprincipal.setOnAction(evento->cambiarEscena(setMenuPrincipal()));
+        //Debe de aceptar un lambda debido a como esta construido el metodo setonaction
+        //Sin lambda se deberia de instanciar eventHandler
+        
+        GridPane gp =new GridPane();
+        setPane(gp);
+        gp.add(changeMenuprincipal, 0, 0);
+
+        Scene menuPostres = new Scene(gp,700,700);
+        return menuPostres;
+    }
+    protected void cambiarEscena(Scene escena){
+        primaryStage.setScene(escena);
+    }
+
+
+    @Override 
+        public void start(Stage primaryStage){
+            this.restaurante = new Restaurante("Hamburguesas al Carbon");
+            this.meseroCaja = new Mesero(JOptionPane.showInputDialog("Nombre del mesero"));
+            this.cajaPrincipal = Caja.getInstance();
+            this.comandaActual = new Comanda(null);
+            this.primaryStage = primaryStage;
+            Scene menuPrincipal = setMenuPrincipal();
             //Titulo de la ventana, por ahora menu, se puede cambiar mas adelante.
-            principal.setTitle("Menú");
-
-
+            primaryStage.setTitle("Menú");
+            
             //Se deben quedar al final ya que causan la ejecucion
-            principal.setScene(fondo);
-            principal.show();
+            primaryStage.setScene(menuPrincipal);
+            primaryStage.show();
         }
         
         public static void main(String[] args) {

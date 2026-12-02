@@ -9,7 +9,7 @@ Version: 1.1
 Cambios aplicados(Poner lo mismo en el commit):
 Cambio de nombre de main a Main, se añadio el main del UI para que pueda correr 
  */
-public class Main{
+public class mainapp{
 
     public static void main(String[] args){
         //Se debe de importar y correr en main
