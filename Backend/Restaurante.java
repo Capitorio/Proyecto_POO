@@ -10,7 +10,11 @@ public class Restaurante {
     private List<Mesero> plantillaMeseros;
 
     public Restaurante(String nombre){
+        menu = new ArrayList<>();
+        comandasActivas = new ArrayList<>();
+        plantillaMeseros = new ArrayList<>();
         this.nombre=nombre;
+        System.out.println("Restaurante creado");
     }
 
     public String getNombre(){
@@ -19,6 +23,7 @@ public class Restaurante {
 
     public void darDeAltaProducto(Producto producto){
         menu.add(producto);
+        System.out.println("producto dado de alta");
     }
 
     public void darDeBajaProducto(Producto producto){
@@ -36,12 +41,18 @@ public class Restaurante {
     }
 
     public boolean mandarComandaACaja(int idComanda){
+        System.out.println("Buscando ID: " + idComanda + " | Comandas activas en lista: " + this.comandasActivas.size());
         Optional<Comanda> encontrada = this.comandasActivas.stream().filter(c->c.getIdComanda() == idComanda).findFirst();
+        System.out.println("0");
         if (encontrada.isPresent()) {
             Comanda c = encontrada.get();
+            System.out.println("1");
             c.cerrarComanda();
+            System.out.println("2");
             Caja.getInstance().cobrarComanda(c);
+            System.out.println("3");
             this.comandasActivas.remove(c);
+            System.out.println("4");
             return true;
             
         }
