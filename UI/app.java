@@ -6,6 +6,7 @@ import Backend.Caja;
 import Backend.Comanda;
 import Backend.Mesero;
 import Backend.Platillo;
+import Backend.Producto;
 import Backend.Restaurante;
 
 //Version 1.0 Solo contiene la pantalla principal y los botones
@@ -16,10 +17,13 @@ import Backend.Restaurante;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class app extends Application{
@@ -28,13 +32,13 @@ public class app extends Application{
     //Botones de las escenas
     private Comanda comandaActual;
     private Caja cajaPrincipal;
-    private Mesero meseroCaja;
+    private Mesero mesero;
     private Restaurante restaurante;
     
 
 
-    Platillo HamburguesaQueso = new Platillo("Hamburguesa", 200, 10, 250);
-    public void setPane(GridPane pane){
+    private Platillo HamburguesaQueso = new Platillo("Hamburguesa con Queso", 200, 10, 250);
+    private void setPane(GridPane pane){
         //Posicion (En pixeles) entre columnas
             pane.setHgap(10);
             //Posicion entre filas
@@ -56,8 +60,35 @@ public class app extends Application{
             //El primer numero es columna, el segundo fila, empieza en 0
     }
 
+    private void setLabels(VBox box){
+        for (Producto p : this.comandaActual.getProductosClonados()) {
+        Label info = new Label(p.getNombre());
+        
+        //Context menu, click derecho para borrar
+        ContextMenu menuBorrar = new ContextMenu();
+        //Crea un item del context menu
+        MenuItem borrar = new MenuItem("Borrar");
+        //getChildren consigue todo lo que esta adentro de la box (el contendor)
+        borrar.setOnAction(e-> {
+            //Consigue el index del producto que se dio borrar
+            int producto = box.getChildren().indexOf(info);
+            //elimina el producto de la comanda y de la box
+            this.comandaActual.eliminarProducto(p);
+            box.getChildren().remove(producto);
+            cambiarEscena(setMenuPrincipal());
+            //refresca el precio
 
-    protected Scene setMenuPrincipal(){
+
+        });
+        //se añade la opcion al menu y a la label
+        menuBorrar.getItems().add(borrar);
+        info.setContextMenu(menuBorrar);
+        //se añade a la box
+        box.getChildren().add(info);
+        }
+    }
+
+    private Scene setMenuPrincipal(){
         //Botones que se van a utilizar para el menu principal
         Button Platillos = new Button("Platillos");
         Platillos.setPrefSize(200, 80);
@@ -73,22 +104,33 @@ public class app extends Application{
 
         Button Cobrar = new Button("Cobrar");
         Cobrar.setPrefSize(200, 80);
-        Cobrar.setOnAction(event->this.cajaPrincipal.cobrarComanda(comandaActual));
+        Cobrar.setOnAction(event->{this.cajaPrincipal.cobrarComanda(comandaActual); this.restaurante.mandarComandaACaja(this.comandaActual.getIdComanda());});
 
         Button ComandasSC = new Button("Comandas sin cobrar");
         ComandasSC.setPrefSize(200, 80);
         ComandasSC.setOnAction(event->System.out.println(this.cajaPrincipal.realizarCorteDeCaja()));
         Button NuevaComanda = new Button("Nueva Comanda");
         NuevaComanda.setPrefSize(200, 80); 
-        NuevaComanda.setOnAction(event->{this.comandaActual = new Comanda(this.meseroCaja); cambiarEscena(setMenuPrincipal());});
+        NuevaComanda.setOnAction(event->{this.comandaActual = new Comanda(this.mesero); cambiarEscena(setMenuPrincipal());});
         //Refresca el precio
         //Gridpane es lo optimo para agregar los botones.
         GridPane pane = new GridPane();
         setPane(pane);
 
+        //VBox crea una columna para agregar la informacion de la comanda
+        VBox informacion = new VBox();
+        setLabels(informacion);
+
+
+
+
+
+
+
         Label totalPrecio = new Label("Precio actual: "+String.valueOf(this.comandaActual.calcularTotal()));
         
         //--Primer columna--
+        pane.add(informacion, 0, 0);
         pane.add(totalPrecio, 0, 2);
 
         //--Segunda columna--
@@ -107,7 +149,7 @@ public class app extends Application{
     }
 
 
-    public Scene setPlatillos(){
+    private Scene setPlatillos(){
         
         Button changeMenuprincipal = new Button("Regresar al menu principal");
         changeMenuprincipal.setPrefSize(200, 80);
@@ -129,7 +171,7 @@ public class app extends Application{
         return menuPlatillos;
     }
 
-    public Scene setBebidas(){
+    private Scene setBebidas(){
         Button changeMenuprincipal = new Button("Regresar al menu principal");
         changeMenuprincipal.setPrefSize(200, 80);
         changeMenuprincipal.setOnAction(evento->cambiarEscena(setMenuPrincipal()));
@@ -147,7 +189,7 @@ public class app extends Application{
         return menuBebidas;
     }
 
-    public Scene setPostres(){
+    private Scene setPostres(){
         Button changeMenuprincipal = new Button("Regresar al menu principal");
         changeMenuprincipal.setPrefSize(200, 80);
         changeMenuprincipal.setOnAction(evento->cambiarEscena(setMenuPrincipal()));
@@ -161,17 +203,25 @@ public class app extends Application{
         Scene menuPostres = new Scene(gp,700,700);
         return menuPostres;
     }
-    protected void cambiarEscena(Scene escena){
+
+
+    //Metodo para cambiar de menu
+    private void cambiarEscena(Scene escena){
         primaryStage.setScene(escena);
     }
 
 
+
+
+
     @Override 
         public void start(Stage primaryStage){
-            this.restaurante = new Restaurante("Hamburguesas al Carbon");
-            this.meseroCaja = new Mesero(JOptionPane.showInputDialog("Nombre del mesero"));
+            this.restaurante = new Restaurante("Prueba");
+            String nombre = JOptionPane.showInputDialog("Nombre del mesero");
+            this.mesero = new Mesero(nombre);
+            System.out.println(mesero.getNombre());
             this.cajaPrincipal = Caja.getInstance();
-            this.comandaActual = new Comanda(null);
+            this.comandaActual = new Comanda(mesero);
             this.primaryStage = primaryStage;
             Scene menuPrincipal = setMenuPrincipal();
             //Titulo de la ventana, por ahora menu, se puede cambiar mas adelante.

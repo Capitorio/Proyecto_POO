@@ -63,7 +63,7 @@ public class Comanda {
     }
 
     public String getMesero(){
-        return mesero.getNombre();
+        return this.mesero.getNombre();
     }
     
 
