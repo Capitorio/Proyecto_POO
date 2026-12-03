@@ -20,6 +20,9 @@ public class Restaurante {
     public String getNombre(){
         return nombre;
     }
+    public List<Comanda> getComandasActivas() {
+        return comandasActivas;
+    }
 
     public void darDeAltaProducto(Producto producto){
         menu.add(producto);
@@ -49,9 +52,9 @@ public class Restaurante {
             System.out.println("1");
             c.cerrarComanda();
             System.out.println("2");
-            Caja.getInstance().cobrarComanda(c);
+            //Caja.getInstance().cobrarComanda(c);
             System.out.println("3");
-            this.comandasActivas.remove(c);
+            //this.comandasActivas.remove(c);
             System.out.println("4");
             return true;
             
