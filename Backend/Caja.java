@@ -13,9 +13,6 @@ public class Caja {
         this.totalCaja=0.0;
     }
 
-    public double getTotalCaja() {
-        return totalCaja;
-    }
 
     public static Caja getInstance(){
         if(instance ==null){

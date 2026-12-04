@@ -106,7 +106,7 @@ public class app extends Application{
 
         Button Cobrar = new Button("Cobrar");
         Cobrar.setPrefSize(200, 80);
-        Cobrar.setOnAction(event->{this.cajaPrincipal.cobrarComanda(this.comandaActual); this.restaurante.mandarComandaACaja(this.comandaActual.getIdComanda()); System.out.println(this.comandaActual.calcularTotal());System.out.println(this.cajaPrincipal.getTotalCaja());});
+        Cobrar.setOnAction(event->{this.cajaPrincipal.cobrarComanda(this.comandaActual); this.restaurante.mandarComandaACaja(this.comandaActual.getIdComanda());});
 
         Button ComandasSC = new Button("Comandas cobradas");
         ComandasSC.setPrefSize(200, 80);
@@ -214,7 +214,7 @@ public class app extends Application{
                 break;
         }
         });
-        Label totaLabel = new Label("Total de la caja: "+String.valueOf(this.cajaPrincipal.getTotalCaja()));
+        Label totaLabel = new Label("Total de la caja: "+String.valueOf(this.cajaPrincipal.realizarCorteDeCaja()));
 
         GridPane gp =new GridPane();
         setPane(gp);
