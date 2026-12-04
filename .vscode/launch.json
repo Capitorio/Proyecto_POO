@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "mainapp",
+            "request": "launch",
+            "mainClass": "mainapp",
+            "projectName": "Proyecto_POO_bd278e33"
+        },
+        {
+            "type": "java",
             "name": "app",
             "request": "launch",
             "mainClass": "UI.app",
